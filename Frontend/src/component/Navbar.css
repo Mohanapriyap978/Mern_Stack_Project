@@ -1,0 +1,31 @@
+/* div{
+    height:100vh;
+} */
+.nav{
+    display:flex;
+    flex-direction:row;
+    background-color:chocolate;
+    padding-top:5px;
+    padding-bottom:5px;
+    justify-content:space-around;
+   /* align-items:center; */
+}
+.list{
+    list-style-type:none;
+    background-color:brown;
+    height: 35px;
+    color:white;
+    padding:5px;
+    border-radius:5px;
+    align-items:center;
+}
+.heading{
+    padding:5px;
+    color:white;
+    font-size: 18px;
+}
+.list:hover{
+    background-color:green;
+    color:black;
+    cursor:pointer; 
+}
