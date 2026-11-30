@@ -11,4 +11,6 @@ const todoSchema =new mongoose.Schema({
     default : false
    }
 })
+
+
 module.exports = mongoose.model('Todo',todoSchema)
