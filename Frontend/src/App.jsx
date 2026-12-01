@@ -59,7 +59,7 @@ import User from "./component/User";
 import NotFound from "./pages/NotFound";
 import ErrorBoundary from "./component/ErrorBoundary";
 import Todo from './component/Todo';
-
+import TodoApi from './component/TodoApi';
  // const message="<script>alert('Hacked')</script>"
 // const message="<img src=x onError={alert('Hacked')} />"  for div tag
 const App=()=>{
@@ -84,6 +84,8 @@ const App=()=>{
             <Route path='props' element={<Parent />} />
             <Route path='reducer' element={<Reducer />} />
             <Route path='todo' element={<Todo />} />;
+            <Route path='todoapi' element={<TodoApi />} />;
+
             <Route path='user' element={<User />}/>
             <Route path='course' element={<Course />}>
             <Route path=":id" element={<CourseDetails />}/>
