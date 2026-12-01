@@ -45,6 +45,9 @@ const Navbar=()=>{
                 <li className='list'>
                     <Link to ="student">Student</Link>
                 </li>
+                <li className='list'>
+                    <Link to ="Todo">Todo</Link>
+                </li>
                  <li className='list'>
                     <Link to ="/">Login</Link>
                 </li>

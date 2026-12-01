@@ -4,8 +4,8 @@ import { useNavigate } from 'react-router-dom';
 const Login = () => {
     const navigate = useNavigate();
     const [user,setUser] = useState({
-        email:"",
-        password:""
+        email:"mohanapriya@gmail.com",
+        password:"12345678"
     })
      const [message,setMessage] =useState("");
     const userSchema = z.object({
