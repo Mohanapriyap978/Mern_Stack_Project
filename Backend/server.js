@@ -4,8 +4,10 @@ const dns = require('dns');
 // Configure DNS before connecting to MongoDB
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
-const express = require('express');
 const dotenv = require('dotenv');
+dotenv.config();
+const express = require('express');
+
 const connectDB = require('./config/db');
 const egRouter = require('./routes/egRouter')
 const todoRouter = require('./routes/todoRouter')
@@ -13,10 +15,8 @@ const cors = require('cors')
 const helmet = require('helmet');
 const errorMiddleware = require('./middleware/errorMiddleware');
 const userRouter = require('./routes/userRouter')
-
+const fileRouter = require('./routes/fileRouter');
 const app = express();
-
-dotenv.config();
 
 app.use(express.json());
 app.use(cors());
@@ -24,7 +24,8 @@ app.use(helmet());
 
 app.use(egRouter);
 app.use('/todo',todoRouter);
-app.use('/api',userRouter);
+app.use('/user',userRouter);
+app.use('/file',fileRouter);
 // Connect MongoDB
 connectDB();
 
