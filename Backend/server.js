@@ -16,11 +16,13 @@ const helmet = require('helmet');
 const errorMiddleware = require('./middleware/errorMiddleware');
 const userRouter = require('./routes/userRouter')
 const fileRouter = require('./routes/fileRouter');
+const cookieParser = require('cookie-parser');
 const app = express();
 
 app.use(express.json());
 app.use(cors());
 app.use(helmet());
+app.use(cookieParser());
 
 app.use(egRouter);
 app.use('/todo',todoRouter);
