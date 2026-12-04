@@ -2,8 +2,14 @@ const express = require('express');
 
 const aiRouter = express.Router();
 
-const {askOpenRouter} = require('../controllers/aiController');
+const {askOpenRouter,askGemini,askOpenai} = require('../controllers/aiController');
 
-aiRouter.post('/openrouter',askOpenRouter);
+const limiter = require('../middleware/rateLimiter');
+
+aiRouter.post('/openrouter',limiter,askOpenRouter);
+
+aiRouter.post('/gemini',limiter,askGemini);
+
+aiRouter.post('/openai',limiter,askOpenai);
 
 module.exports = aiRouter;

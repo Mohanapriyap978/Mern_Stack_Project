@@ -54,6 +54,9 @@ const Navbar=()=>{
                 <li className='list'>
                     <Link to ="fileupload">Upload File</Link>
                 </li>
+                <li className='list'>
+                    <Link to ="aichat">AI Chat</Link>
+                </li>
                  <li className='list'>
                     <Link to ="/">Login</Link>
                 </li>
