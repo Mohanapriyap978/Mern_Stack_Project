@@ -12,7 +12,12 @@ exports.getTodo =async (req,res,next)=>{
 exports.getTodoById = async(req,res,next)=>{
    try{
       //const id=await req.params.id;
-      const data = await Todo.findById(req.params.id);
+      const data = await Todo.findById({ _id: req.params.id, user: req.user.id });
+      if(!data){
+         res.status(404).json({
+            message:"Task Not Found"
+         })
+      }
       res.status(200).json(data)
    }catch(err){
       next(err);
@@ -36,7 +41,18 @@ exports.createTodo = async(req,res,next)=>{
 
 exports.editTodo = async(req,res,next)=>{
    try{
-    const data = await Todo.findByIdAndUpdate(req.params.id,req.body,{new:true});
+    const data = await Todo.findByIdAndUpdate({ 
+      _id: req.params.id,
+       user: req.user.id 
+      }, req.body,
+      { new: true,runValidators: true });
+
+      if(!data){
+         res.status(404).json({
+            message:"Task Not Found"
+         })
+      }
+
     res.status(200).json(data);
    }catch(err){
      next(err);
@@ -45,7 +61,16 @@ exports.editTodo = async(req,res,next)=>{
 
 exports.deleteTodo = async(req,res,next)=>{
    try{
-    await Todo.findByIdAndDelete(req.params.id);
+    const data =await Todo.findByIdAndDelete({ 
+      _id: req.params.id,
+       user: req.user.id 
+      });
+
+      if(!data){
+         res.status(404).json({
+            message:"Task Not Found"
+         })
+      }
     res.status(204).json({
         message:"Task Deleted Successfully"
     })
