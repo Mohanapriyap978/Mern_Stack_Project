@@ -2,6 +2,9 @@ import React,{useState} from 'react'
 import { Textarea } from '../components/ui/textarea'
 import { Button} from '../components/ui/button'
 import axios from 'axios';
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm';
+
 const AIChat = () => {
     const[question,setQuestion] = useState('');
     const[answer,setAnswer] = useState('');
@@ -27,7 +30,11 @@ const AIChat = () => {
          onChange={(e)=>setQuestion(e.target.value)}></Textarea>
         <Button type="submit">Send✈️</Button>
        </form>
-       <p>{answer}</p>
+       {answer && 
+        <div>
+         <h1>AI - Response</h1>
+         <ReactMarkdown remarkPlugins={[remarkGfm]}>{answer}</ReactMarkdown> 
+        </div>}
     </div>
   )
 }

@@ -37,8 +37,12 @@ exports.userLogin = async(req,res,next) =>{
     })
      res.status(200).json({
         message:"Login Successful",
-        userData,
-        token
+        user : {
+            id:userData._id,
+            email:userData.email,
+            role:userData.role
+        }
+        
      })
     //  if(userData.password === password){
     //     return res.status(200).json({

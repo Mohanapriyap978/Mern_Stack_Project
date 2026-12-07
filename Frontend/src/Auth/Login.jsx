@@ -1,12 +1,12 @@
 import React,{useState} from 'react'
 import {z} from 'zod';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 const Login = () => {
     const navigate = useNavigate();
-    const [user,setUser] = useState({
-        email:"mohanapriya@gmail.com",
-        password:"12345678"
-    })
+    const API ='http://localhost:3000';
+
+    const [user,setUser] = useState({})
      const [message,setMessage] =useState("");
     const userSchema = z.object({
         email : z.string().email("Invalid Email"),
@@ -17,21 +17,29 @@ const Login = () => {
         const {name,value} =e.target;
         setUser({...user,[name]:value});
     }
-    const handleSubmit = (e)=>{
+    const handleSubmit = async(e)=>{
         e.preventDefault();
-        const data = userSchema.safeParse(user);
-        if(data.success){
-          //  setMessage("Login Successful☑️");
-          alert("Login Successful☑️")
-            console.log(user);
+        const response = userSchema.safeParse(user);
+        if(response.success){
+             try{
+                const userData=await axios.post(`${API}/user/login`,user,{
+                    withCredentials : true
+                });
+                
+            if(!userData){
+             alert('Invalid Login');
+            }
+            alert('Login Successfully☑️');
             navigate('/dashboard');
+             }catch(err){
+                alert(err);
+             }
         }
         else{
-            //setMessage(data.error.issues[0].message);
-            alert(data.error.issues[0].message);
-            console.log(data);
+            alert(response.error.issues[0].message);
+            console.log(response);
         }
-        console.log(user);
+        
     }
    
     // const [email,setEmail] = React.useState("");

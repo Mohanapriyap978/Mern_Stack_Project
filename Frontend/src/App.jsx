@@ -62,6 +62,7 @@ import Todo from './component/Todo';
 import TodoApi from './component/TodoApi';
 import FileUpload from './pages/FileUpload';
 import AIChat from './pages/AIChat';
+import SocketEg from "./pages/SocketEg";
 
  // const message="<script>alert('Hacked')</script>"
 // const message="<img src=x onError={alert('Hacked')} />"  for div tag
@@ -91,6 +92,7 @@ const App=()=>{
             <Route path='fileupload' element={<FileUpload />} />;
             <Route path='aichat' element={<AIChat />} />;
             <Route path='user' element={<User />}/>
+            <Route path='socket' element={<SocketEg />}/>;
             <Route path='course' element={<Course />}>
             <Route path=":id" element={<CourseDetails />}/>
             </Route>
