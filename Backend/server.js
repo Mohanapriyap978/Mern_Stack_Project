@@ -14,7 +14,16 @@ const io = new Server(server,{
 io.on('connection',(socket)=>{
     console.log("User Connected"),
     console.log("user id:",socket.id);
-
+    
+    socket.on('sendMessage',(data)=>{
+        console.log("Message Received")
+        io.emit('receiveMessage',data);
+    })
+    
+    // socket.emit('message',`Hello ${socket.id}`);
+    // socket.on('welcome',(data)=>{
+    //     console.log(data);
+    // })
     socket.on('disconnect',()=>{
         console.log("User Disconnected:",socket.id);
     })
