@@ -9,7 +9,9 @@ const SocketEg = () => {
     const [socket,setSocket] = useState(null);
 
     useEffect(()=>{
-       const newsocket =io('http://localhost:3000');
+       const newsocket =io('http://localhost:3000',{
+         withCredentials:true
+       });
        setSocket(newsocket);
 
        newsocket.on('connect',()=>{
@@ -48,7 +50,7 @@ const SocketEg = () => {
             <Button onClick ={(e)=>handleSubmit(e)}>Send✈️</Button>
         </form>
         {messages.map((msg,index)=>(
-             <p key = {index}>{msg}</p>
+             <p key = {index}>{msg.senderId}:{msg.message}</p>
         ))}
     </div>
   )
