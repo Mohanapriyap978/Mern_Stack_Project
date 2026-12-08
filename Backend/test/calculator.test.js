@@ -18,3 +18,21 @@ describe("Calculator Test",()=>{
     })
 })
 
+test('Check Array',()=>{
+   const course = ['React','Express','MongoDB'];
+
+   expect(course).toContain('React');
+})
+
+test('Check String',()=>{
+  expect('React Library').toContain('React');
+})
+
+test('Check Values',()=>{
+  expect(null).toBeNull();
+  expect(undefined).toBeUndefined();
+  expect(true).toBeTruthy();
+  expect(false).toBeFalsy();
+  expect(10).toEqual(10);
+  expect(0.3).toBe(0.3);
+})
