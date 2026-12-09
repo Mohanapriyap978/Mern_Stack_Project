@@ -8,7 +8,7 @@ const dotenv = require('dotenv');
 dotenv.config();
 const express = require('express');
 
-const connectDB = require('./config/db');
+// const connectDB = require('./config/db');
 const egRouter = require('./routes/egRouter')
 const todoRouter = require('./routes/todoRouter')
 const cors = require('cors')
@@ -34,7 +34,7 @@ app.use('/user',userRouter);
 app.use('/file',fileRouter);
 app.use('/chat',aiRouter);
 // Connect MongoDB
-connectDB();
+//connectDB();
 
 app.use(errorMiddleware);
 

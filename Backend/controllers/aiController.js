@@ -87,50 +87,50 @@ const askGemini = async (req, res) => {
 };
 
 
-const askOpenai = async (req, res) => {
-    try {
-        if (!openai) {
-            return res.status(503).json({
-                success: false,
-                message: "OpenAI API key is not configured"
-            });
-        }
+// const askOpenai = async (req, res) => {
+//     try {
+//         if (!openai) {
+//             return res.status(503).json({
+//                 success: false,
+//                 message: "OpenAI API key is not configured"
+//             });
+//         }
 
-        const { question } = req.body;
+//         const { question } = req.body;
 
-        if (typeof question !== 'string' || !question.trim()) {
-            return res.status(400).json({
-                success: false,
-                message: "Enter The Question"
-            });
-        }
+//         if (typeof question !== 'string' || !question.trim()) {
+//             return res.status(400).json({
+//                 success: false,
+//                 message: "Enter The Question"
+//             });
+//         }
 
-        const response = await openai.responses.create({
-            model: "gpt-4o-mini",
-            input: question
-        });
+//         const response = await openai.responses.create({
+//             model: "gpt-4o-mini",
+//             input: question
+//         });
 
-        const answer = sanitizeHtml(response.output_text || "", {
-            allowedTags: ['p', 'b', 'h1', 'h2', 'strong', 'table'],
-            allowedAttributes: {}
-        });
+//         const answer = sanitizeHtml(response.output_text || "", {
+//             allowedTags: ['p', 'b', 'h1', 'h2', 'strong', 'table'],
+//             allowedAttributes: {}
+//         });
 
-        return res.status(200).json({
-            success: true,
-            message: "API Fetch Successful",
-            answer: answer
-        });
+//         return res.status(200).json({
+//             success: true,
+//             message: "API Fetch Successful",
+//             answer: answer
+//         });
 
-    } catch (err) {
-        console.error("OpenAI Error:", err);
+//     } catch (err) {
+//         console.error("OpenAI Error:", err);
 
-        return res.status(500).json({
-            success: false,
-            message: "API Fetch Failed",
-            error: err.message
-        });
-    }
-};
+//         return res.status(500).json({
+//             success: false,
+//             message: "API Fetch Failed",
+//             error: err.message
+//         });
+//     }
+// };
 
-
-module.exports = { askOpenRouter, askGemini, askOpenai };
+module.exports = { askOpenRouter, askGemini };
+//module.exports = { askOpenRouter, askGemini, askOpenai };

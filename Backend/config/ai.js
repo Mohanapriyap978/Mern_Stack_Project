@@ -32,12 +32,12 @@ const gemini = new GoogleGenAI({
 });
 
 // OpenAI Configuration (Optional)
-let openai = null;
+// let openai = null;
 
-if (process.env.OPENAI_API_KEY) {
-    openai = new OpenAI({
-        apiKey: process.env.OPENAI_API_KEY
-    });
-}
+// if (process.env.OPENAI_API_KEY) {
+//     openai = new OpenAI({
+//         apiKey: process.env.OPENAI_API_KEY
+//     });
+// }
 
-module.exports = { openRouter, gemini, openai };
+module.exports = { openRouter, gemini};    //gemini,openai
