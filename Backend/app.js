@@ -22,7 +22,7 @@ const app = express();
 
 app.use(express.json());
 app.use(cors({
-    origin:'https://mern-stack-project-delta-silk.vercel.app/',
+    origin:true,
     credentials:true
 }));
 app.use(helmet());

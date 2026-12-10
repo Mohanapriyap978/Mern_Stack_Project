@@ -5,9 +5,10 @@ const {Server} = require('socket.io');
 const {parse} = require('cookie');
 const jwt = require('jsonwebtoken');
 const connectDB = require('./config/db');
+const { truncateSync } = require('fs');
 const io = new Server(server,{
     cors:{
-        origin : 'https://mern-stack-project-delta-silk.vercel.app/',
+        origin :true,
        // methods:['GET','POST']
         credentials:true
     }
