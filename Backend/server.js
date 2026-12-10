@@ -7,7 +7,7 @@ const jwt = require('jsonwebtoken');
 const connectDB = require('./config/db');
 const io = new Server(server,{
     cors:{
-        origin : 'http://localhost:5174',
+        origin : 'https://mern-stack-project-delta-silk.vercel.app/',
        // methods:['GET','POST']
         credentials:true
     }
