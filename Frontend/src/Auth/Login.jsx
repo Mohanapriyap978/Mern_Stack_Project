@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 const Login = () => {
     const navigate = useNavigate();
-    const API ='http://localhost:3000' 
+    const API ='https://mern-stack-project-hqz9.onrender.com' 
     //https://mern-stack-project-hqz9.onrender.com
     const [user,setUser] = useState({})
      const [message,setMessage] =useState("");

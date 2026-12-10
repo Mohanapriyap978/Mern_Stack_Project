@@ -8,7 +8,7 @@ import remarkGfm from 'remark-gfm';
 const AIChat = () => {
     const[question,setQuestion] = useState('');
     const[answer,setAnswer] = useState('');
-    const API = 'http://localhost:3000';
+    const API = 'https://mern-stack-project-hqz9.onrender.com';
     const getAnswer = async(e)=>{
         e.preventDefault();
         setAnswer(``);
