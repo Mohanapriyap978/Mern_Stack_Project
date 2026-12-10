@@ -1,0 +1,25 @@
+services:
+ frontend:
+   build:
+     context: ./Frontend
+     dockerfile: Dockerfile
+   container_name : mern-frontend
+   ports :
+    - "5174:8080"
+   restart: unless-stopped
+   depends_on: 
+    - backend
+
+
+ backend:
+   build:
+     context: ./Backend
+     dockerfile: Dockerfile
+   container_name : mern-backend 
+   ports :
+    - "3000:3000" 
+   env_file: 
+    - ./Backend/.env
+   environment: 
+     NODE_ENV : production
+   restart : unless-stopped
